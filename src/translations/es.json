@@ -1,0 +1,17 @@
+{
+  "Home": {
+    "nextLogoAlt": "Logotipo de Next.js",
+    "getStarted": "Comienza editando",
+    "filePath": "src/app/page.tsx",
+    "seeChanges": "Guarda y mira tus cambios al instante.",
+    "vercelAlt": "Isotipo de Vercel",
+    "deployNow": "Desplegar ahora",
+    "readDocs": "Leer la documentación",
+    "fileIconAlt": "Ícono de archivo",
+    "learn": "Aprender",
+    "windowIconAlt": "Ícono de ventana",
+    "examples": "Ejemplos",
+    "globeIconAlt": "Ícono de globo",
+    "goToNext": "Ir a nextjs.org →"
+  }
+}

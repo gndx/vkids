@@ -1,0 +1,17 @@
+{
+  "Home": {
+    "nextLogoAlt": "Next.js logo",
+    "getStarted": "Get started by editing",
+    "filePath": "src/app/page.tsx",
+    "seeChanges": "Save and see your changes instantly.",
+    "vercelAlt": "Vercel logomark",
+    "deployNow": "Deploy now",
+    "readDocs": "Read our docs",
+    "fileIconAlt": "File icon",
+    "learn": "Learn",
+    "windowIconAlt": "Window icon",
+    "examples": "Examples",
+    "globeIconAlt": "Globe icon",
+    "goToNext": "Go to nextjs.org →"
+  }
+}
