@@ -90,6 +90,12 @@ const level_3_1: LevelDefinition = {
     'audio/es/levels/bubbles-3-1-intro.mp3',
     'sprites/bubbles/bubble.png',
   ],
+  parentInstructions: {
+    concept: 'Repetición manual: realizar la misma acción varias veces colocando bloques individuales.',
+    howToGuide: 'El niño/a debe tocar el bloque "Soplar" (💨) dos veces para crear dos burbujas y hacer reír al perrito. Luego presiona Play (▶️) para ver las burbujas aparecer.',
+    availableBlocks: 'Soplar (💨): crea una burbuja de jabón.',
+    tip: 'Este nivel prepara el terreno para el concepto de "repetir". Por ahora, el niño/a pone cada acción a mano. Más adelante descubrirá que hay una forma más rápida.',
+  },
 };
 
 // ════════════════════════════════════════════════════════════
@@ -162,6 +168,12 @@ const level_3_2: LevelDefinition = {
     'audio/es/levels/bubbles-3-2-intro.mp3',
     'sprites/bubbles/bubble.png',
   ],
+  parentInstructions: {
+    concept: 'Introducción a loops: aparece el bloque "Repetir" como alternativa a poner la misma acción muchas veces.',
+    howToGuide: 'Necesita 3 burbujas. Puede hacerlo de dos formas: poner "Soplar" tres veces, o poner "Soplar" + "Repetir" (🔁) y seleccionar 3 puntos (•••). Ambas son válidas, pero "Repetir" es más eficiente.',
+    availableBlocks: 'Soplar (💨): crea una burbuja. Repetir (🔁): repite la acción anterior las veces que indiquen los puntos (se elige tocando el bloque).',
+    tip: 'No obligues a usar "Repetir". Deja que el niño/a descubra por sí mismo que existe otra forma. Si pone soplar tres veces, felicítalo también.',
+  },
 };
 
 // ════════════════════════════════════════════════════════════
@@ -231,6 +243,12 @@ const level_3_3: LevelDefinition = {
     'audio/es/levels/bubbles-3-3-intro.mp3',
     'sprites/bubbles/bubble.png',
   ],
+  parentInstructions: {
+    concept: 'Loops recomendados: usar "Repetir" se vuelve la mejor estrategia porque se necesitan más burbujas.',
+    howToGuide: 'Necesita 4 burbujas pero tiene espacio para pocos bloques. La forma más eficiente es: "Soplar" + "Repetir" con 4 puntos (••••). También puede poner "Soplar" cuatro veces si cabe.',
+    availableBlocks: 'Soplar (💨): crea una burbuja. Repetir (🔁): repite la acción anterior N veces. Toca "Repetir" en el carril para elegir cuántas veces.',
+    tip: 'Si el niño/a intenta poner 4 bloques de soplar y no le caben, pregúntale: "¿Hay algún bloque que te ayude a hacer lo mismo con menos?". Esto estimula el pensamiento de optimización.',
+  },
 };
 
 // ════════════════════════════════════════════════════════════
@@ -304,6 +322,12 @@ const level_3_4: LevelDefinition = {
     'audio/es/levels/bubbles-3-4-intro.mp3',
     'sprites/bubbles/bubble.png',
   ],
+  parentInstructions: {
+    concept: 'Loops obligatorios: necesita 5 burbujas pero solo puede colocar 3 bloques. Tiene que usar "Repetir" sí o sí.',
+    howToGuide: 'Solo caben 3 bloques y necesita 5 burbujas. La única forma es: "Soplar" + "Repetir" con 5 puntos (•••••). Si intenta poner 5 bloques de soplar, verá que no caben. Esa limitación le enseña que "Repetir" es necesario.',
+    availableBlocks: 'Soplar (💨): crea una burbuja. Repetir (🔁): repite la acción anterior N veces. Aquí debe elegir 5 puntos.',
+    tip: 'Este nivel es un "¡ajá!" importante: el niño/a descubre que repetir no solo es cómodo, sino necesario. Es un concepto fundamental en programación. Celebra cuando lo resuelva.',
+  },
 };
 
 /**

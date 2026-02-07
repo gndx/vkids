@@ -89,6 +89,12 @@ const level_2_1: LevelDefinition = {
     'sprites/street/crosswalk.png',
     'sprites/street/traffic-light.png',
   ],
+  parentInstructions: {
+    concept: 'Condiciones: esperar a que algo pase (el semáforo cambie) antes de actuar.',
+    howToGuide: 'El niño/a debe poner primero el bloque "Esperar verde" (🚦) y luego varios bloques de "Avanzar" (⬆️) para cruzar la calle. Si cruza sin esperar el verde, el personaje vuelve al inicio sin castigo.',
+    availableBlocks: 'Avanzar (⬆️): un paso adelante. Esperar verde (🚦): el personaje espera hasta que el semáforo cambie a verde.',
+    tip: 'Aprovecha para hablar de seguridad vial real: "¿Qué hacemos nosotros antes de cruzar la calle?". Relacionar el juego con la vida real refuerza el aprendizaje.',
+  },
 };
 
 // ════════════════════════════════════════════════════════════
@@ -168,6 +174,12 @@ const level_2_2: LevelDefinition = {
     'sprites/street/crosswalk.png',
     'sprites/street/traffic-light.png',
   ],
+  parentInstructions: {
+    concept: 'Observación antes de actuar: se introduce "Mirar" como paso previo a la espera.',
+    howToGuide: 'El orden ideal es: Mirar (👀) → Esperar verde (🚦) → Avanzar (⬆️) varias veces. "Mirar" representa observar el semáforo. Si el niño/a omite "Mirar", funciona igual pero no es la solución óptima.',
+    availableBlocks: 'Avanzar (⬆️): un paso adelante. Mirar (👀): el personaje observa el semáforo. Esperar verde (🚦): espera hasta que esté en verde.',
+    tip: 'Este nivel enseña un hábito: primero observo, luego espero, luego actúo. Es un patrón muy útil tanto en programación como en la vida real.',
+  },
 };
 
 // ════════════════════════════════════════════════════════════
@@ -242,6 +254,12 @@ const level_2_3: LevelDefinition = {
     'sprites/street/crosswalk.png',
     'sprites/street/traffic-light.png',
   ],
+  parentInstructions: {
+    concept: 'Secuencias más largas con condición: la misma lógica de mirar-esperar-avanzar pero con más pasos.',
+    howToGuide: 'La calle es más ancha (6 pasos). El niño/a debe: Mirar (👀) → Esperar verde (🚦) → Avanzar (⬆️) seis veces. Puede contar las casillas en la pantalla para saber cuántos bloques de avanzar necesita.',
+    availableBlocks: 'Avanzar (⬆️): un paso adelante. Mirar (👀): observar el semáforo. Esperar verde (🚦): espera hasta que cambie a verde.',
+    tip: 'Anima al niño/a a contar las casillas antes de poner los bloques. Contar es una habilidad que se refuerza de forma natural aquí.',
+  },
 };
 
 // ════════════════════════════════════════════════════════════
@@ -341,6 +359,12 @@ const level_2_4: LevelDefinition = {
     'sprites/street/crosswalk.png',
     'sprites/street/traffic-light.png',
   ],
+  parentInstructions: {
+    concept: 'Repetición de patrones: hay dos semáforos, así que hay que repetir el patrón "esperar-avanzar" dos veces.',
+    howToGuide: 'Ahora hay dos semáforos en el camino. El niño/a debe: Mirar → Esperar verde → Avanzar 3 veces → Esperar verde de nuevo → Avanzar 3 veces más. Es la primera vez que un patrón se repite dentro del mismo reto.',
+    availableBlocks: 'Avanzar (⬆️): un paso adelante. Mirar (👀): observar el semáforo. Esperar verde (🚦): espera el verde (se usa dos veces, una por cada semáforo).',
+    tip: 'Si le cuesta, pregúntale: "¿Cuántos semáforos ves?" y luego "¿Qué haces en cada semáforo?". Dividir el problema en partes es pensamiento computacional.',
+  },
 };
 
 /**

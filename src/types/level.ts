@@ -97,6 +97,21 @@ export interface SceneConfig {
 }
 
 /**
+ * Instrucciones para el padre/tutor.
+ * Texto visible solo cuando se activa la guía para padres.
+ */
+export interface ParentInstructions {
+  /** Qué concepto de lógica enseña este reto */
+  concept: string;
+  /** Instrucciones paso a paso para guiar al niño */
+  howToGuide: string;
+  /** Qué bloques hay disponibles y qué hacen */
+  availableBlocks: string;
+  /** Consejo extra o dato útil para el padre */
+  tip: string;
+}
+
+/**
  * Definición completa de un nivel del juego.
  */
 export interface LevelDefinition {
@@ -132,6 +147,8 @@ export interface LevelDefinition {
   obstacles: GridPosition[];
   /** Assets requeridos (para precarga) */
   requiredAssets: string[];
+  /** Instrucciones para el padre/tutor (modo adulto) */
+  parentInstructions: ParentInstructions;
 }
 
 /**

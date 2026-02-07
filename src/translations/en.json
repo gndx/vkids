@@ -1,6 +1,8 @@
 {
   "Home": {
     "title": "Logic Missions",
+    "subtitle": "Learn to think step by step with fun challenges",
+    "chooseWorld": "Choose a world to start",
     "playLabel": "Play",
     "settingsLabel": "Settings"
   },
@@ -8,7 +10,44 @@
     "bedroom": "Bedroom",
     "street": "Street",
     "bubbles": "Bubbles",
-    "locked": "Locked"
+    "locked": "Locked",
+    "bedroomDesc": "Take the kitty to the teddy bear. Learn to give instructions in order.",
+    "streetDesc": "Cross the street at the traffic light. Learn to wait and observe before acting.",
+    "bubblesDesc": "Make soap bubbles for the puppy. Learn to repeat actions."
+  },
+  "WorldPage": {
+    "selectLevel": "Choose a level",
+    "bedroomIntro": "In the kitty's room there are toys everywhere. Help it reach its favorite teddy bear by giving step-by-step instructions.",
+    "streetIntro": "The child needs to cross the street. But first you must look at the traffic light and wait for green. Safety first!",
+    "bubblesIntro": "It's time to play with bubbles! Blow to fill the air with soap bubbles and make the puppy laugh. Discover how to repeat actions."
+  },
+  "LevelNames": {
+    "bedroom-1-1": "Three little steps",
+    "bedroom-1-2": "A bit further",
+    "bedroom-1-3": "Time to turn!",
+    "bedroom-1-4": "Curvy path",
+    "street-2-1": "Wait for green",
+    "street-2-2": "Look first",
+    "street-2-3": "Long crossing",
+    "street-2-4": "Two traffic lights",
+    "bubbles-3-1": "Two little bubbles",
+    "bubbles-3-2": "Three bubbles",
+    "bubbles-3-3": "More bubbles!",
+    "bubbles-3-4": "Bubble party!"
+  },
+  "LevelDescriptions": {
+    "bedroom-1-1": "Place 3 move blocks so the kitty reaches the teddy bear.",
+    "bedroom-1-2": "The teddy bear is further away. You need 4 steps.",
+    "bedroom-1-3": "The teddy bear isn't in a straight line. Use the turn block.",
+    "bedroom-1-4": "There's a rock in the way. Find another path using move and turn.",
+    "street-2-1": "Wait for the green light, then cross the street.",
+    "street-2-2": "First look at the light, then wait for green and cross.",
+    "street-2-3": "The street is wider. Look, wait, and walk many steps.",
+    "street-2-4": "There are two traffic lights. You need to wait for green twice.",
+    "bubbles-3-1": "Blow twice to make two bubbles.",
+    "bubbles-3-2": "Make 3 bubbles. You can blow 3 times or use the repeat block.",
+    "bubbles-3-3": "Make 4 bubbles. Use repeat to be faster.",
+    "bubbles-3-4": "Make 5 bubbles with only 3 blocks. You need to use repeat!"
   },
   "Game": {
     "play": "Run",
@@ -16,7 +55,12 @@
     "listen": "Listen to mission",
     "success": "You did it!",
     "fail": "Almost… Try again!",
-    "empty": "Drag blocks here"
+    "empty": "Drag blocks here",
+    "missionLabel": "Your mission",
+    "blocksAvailable": "Available blocks",
+    "programArea": "Your program",
+    "clear": "Clear all",
+    "nextLevel": "Next level"
   },
   "Actions": {
     "move": "Move forward",
@@ -42,6 +86,15 @@
     "noLimit": "No limit",
     "minutes": "minutes",
     "back": "Back"
+  },
+  "ParentGuide": {
+    "title": "Parent Guide",
+    "conceptLabel": "What does it teach?",
+    "howToLabel": "How to guide them?",
+    "blocksLabel": "Available blocks",
+    "tipLabel": "Tip",
+    "showGuide": "Show parent guide",
+    "hideGuide": "Hide guide"
   },
   "Levels": {
     "bedroom": {

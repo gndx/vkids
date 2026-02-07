@@ -71,6 +71,12 @@ const level_1_1: LevelDefinition = {
     'audio/es/levels/bedroom-1-1-intro.mp3',
     'sprites/bedroom/floor.png',
   ],
+  parentInstructions: {
+    concept: 'Secuencias: poner instrucciones en orden para que el personaje llegue a su destino.',
+    howToGuide: 'Pide a tu hijo/a que toque el bloque de "Avanzar" (flecha verde ⬆️) tres veces para que el gatito camine hacia el osito. Luego presiona el botón grande de Play (▶️) para ver al gatito moverse.',
+    availableBlocks: 'Avanzar (⬆️): mueve al gatito un paso hacia donde mira.',
+    tip: 'Es el primer nivel. Deja que explore tocando los bloques libremente. Si se equivoca, el gatito simplemente no llega y puede volver a intentarlo sin problema.',
+  },
 };
 
 // ════════════════════════════════════════════════════════════
@@ -128,6 +134,12 @@ const level_1_2: LevelDefinition = {
     'audio/es/levels/bedroom-1-2-intro.mp3',
     'sprites/bedroom/floor.png',
   ],
+  parentInstructions: {
+    concept: 'Secuencias más largas: el mismo concepto, pero con más pasos para reforzar la idea de "orden".',
+    howToGuide: 'El gatito necesita avanzar 4 veces (un paso más que antes). Anima a tu hijo/a a contar cuántas casillas hay hasta el osito y poner esa cantidad de bloques "Avanzar".',
+    availableBlocks: 'Avanzar (⬆️): mueve al gatito un paso hacia donde mira.',
+    tip: 'Si el niño/a pone más o menos bloques de los necesarios, deja que ejecute y observe qué pasa. Aprender del error es parte del proceso.',
+  },
 };
 
 // ════════════════════════════════════════════════════════════
@@ -192,6 +204,12 @@ const level_1_3: LevelDefinition = {
     'audio/es/levels/bedroom-1-3-intro.mp3',
     'sprites/bedroom/floor.png',
   ],
+  parentInstructions: {
+    concept: 'Giros: introduce el concepto de cambiar de dirección dentro de una secuencia.',
+    howToGuide: 'El osito ya no está en línea recta. El niño/a debe avanzar 2 veces, luego usar "Girar derecha" (↪️) para cambiar de dirección, y avanzar 2 veces más. Puedes señalar en la pantalla hacia dónde necesita ir el gatito.',
+    availableBlocks: 'Avanzar (⬆️): un paso adelante. Girar derecha (↪️): el gatito mira hacia la derecha (no se mueve de casilla, solo cambia de dirección).',
+    tip: 'Si no entiende el giro, muéstrale con la mano: "primero sube, luego mira para allá, y después camina". Los giros son el concepto más nuevo aquí.',
+  },
 };
 
 // ════════════════════════════════════════════════════════════
@@ -281,6 +299,12 @@ const level_1_4: LevelDefinition = {
     'sprites/bedroom/floor.png',
     'sprites/bedroom/rock.png',
   ],
+  parentInstructions: {
+    concept: 'Obstáculos y planificación: el camino directo está bloqueado, hay que pensar una ruta alternativa.',
+    howToGuide: 'Hay una roca que impide ir en línea recta. El niño/a debe combinar avanzar con girar a la derecha e izquierda para rodear el obstáculo. Puedes ayudarle preguntando: "¿por dónde puede pasar el gatito?".',
+    availableBlocks: 'Avanzar (⬆️): un paso adelante. Girar derecha (↪️): cambia a mirar a la derecha. Girar izquierda (↩️): cambia a mirar a la izquierda.',
+    tip: 'Este es el nivel más retador del mundo Habitación. Si se frustra, recuérdale que puede borrar bloques y probar otro camino. Hay más de una solución posible.',
+  },
 };
 
 /**

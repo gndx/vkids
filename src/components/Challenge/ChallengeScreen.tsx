@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import type { LevelDefinition } from '@/types/level';
 import type { ActionId } from '@/types/actions';
 import { GameUIState } from '@/modules/ui/ui-state';
@@ -18,6 +19,7 @@ import { ProgramLane } from './ProgramLane';
 import { BigControls } from './BigControls';
 import { RepeatSelector } from './RepeatSelector';
 import { FeedbackOverlay } from './FeedbackOverlay';
+import { ParentGuide } from './ParentGuide';
 
 interface ChallengeScreenProps {
   level: LevelDefinition;
@@ -26,29 +28,29 @@ interface ChallengeScreenProps {
 /**
  * Pantalla completa de un reto.
  *
- * Fase 4: Integra el sistema de audio completo:
- * - Narración de intro al entrar al nivel (TTS o audio pregrabado).
- * - Tap en bloque reproduce su audio ("Avanzar", "Girar"…).
- * - Narración paso a paso durante la ejecución ("uno… avanza… dos… gira…").
- * - Feedback sonoro de éxito/fallo.
- * - Botón 🎧 para repetir la misión.
- * - Detección de soplido con el micrófono (Reto Burbujas).
+ * Incluye texto descriptivo visible para que un padre entienda
+ * qué está pasando en cada parte de la pantalla.
  *
- * Layout "una acción por pantalla":
- * ┌──────────────────────┐
- * │  ← (back)            │  Header mínimo
- * ├──────────────────────┤
- * │                      │
- * │   SceneViewport      │  Escenario (arriba)
- * │                      │
- * ├──────────────────────┤
- * │   ProgramLane        │  Carril (centro)
- * ├──────────────────────┤
- * │ BlockTray │ Controls │  Bandeja + Controles (abajo)
- * └──────────────────────┘
+ * Layout:
+ * ┌──────────────────────────┐
+ * │  ← Nombre | Misión texto │  Header con contexto
+ * ├──────────────────────────┤
+ * │                          │
+ * │   SceneViewport          │  Escenario (arriba)
+ * │                          │
+ * ├──────────────────────────┤
+ * │  "Tu programa" label     │
+ * │   ProgramLane            │  Carril (centro)
+ * ├──────────────────────────┤
+ * │  "Bloques" label         │
+ * │ BlockTray │ Controls     │  Bandeja + Controles (abajo)
+ * └──────────────────────────┘
  */
 export function ChallengeScreen({ level }: ChallengeScreenProps) {
   const router = useRouter();
+  const tGame = useTranslations('Game');
+  const tNames = useTranslations('LevelNames');
+  const tDesc = useTranslations('LevelDescriptions');
 
   /* ── Estado del juego ────────────────────── */
   const game = useGameState(level);
@@ -116,7 +118,6 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
 
   function handleRunnerSuccess() {
     setSuccess();
-    // Audio de éxito se maneja en handleRunnerEvent → 'success'
   }
 
   function handleRunnerFail(
@@ -124,14 +125,12 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
     failInfo: FailPayload | undefined,
   ) {
     setFail(failInfo?.failedAtBlock);
-    // Audio de fallo se maneja en handleRunnerEvent → 'fail'
   }
 
   /* ── Handlers de UI ──────────────────────── */
 
   const handleBlockTap = useCallback(
     (actionId: ActionId) => {
-      // Reproducir audio del bloque al tocarlo
       audio.playBlockAudio(actionId);
 
       if (actionId === 'REPEAT') {
@@ -162,12 +161,8 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
   const handlePlay = useCallback(async () => {
     if (!game.canRun) return;
 
-    // Cancelar cualquier audio previo antes de ejecutar
     audio.cancelAll();
-
     startRun();
-
-    // Ejecutar con el RunnerEngine completo
     await runner.run(state.program);
   }, [game.canRun, startRun, runner, state.program, audio]);
 
@@ -186,7 +181,6 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
   }, [runner, clearProgram, audio]);
 
   const handleReplayAudio = useCallback(() => {
-    // Botón 🎧: reproducir intro del nivel
     audio.replayMission();
   }, [audio]);
 
@@ -208,14 +202,14 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
 
   /* ── Render ──────────────────────────────── */
   return (
-    <div className="flex flex-col h-dvh p-3 gap-3 safe-area-bottom overflow-hidden">
-      {/* ── Header mínimo ──────────────────── */}
-      <header className="flex items-center justify-between shrink-0">
+    <div className="flex flex-col h-dvh p-3 gap-2 safe-area-bottom overflow-hidden">
+      {/* ── Header con nombre del nivel y misión ── */}
+      <header className="flex items-start gap-3 shrink-0">
         <button
           onClick={handleBack}
           className="
-            w-12 h-12 rounded-full
-            flex items-center justify-center text-xl
+            w-10 h-10 rounded-full shrink-0
+            flex items-center justify-center text-lg
             bg-foreground/5 active:scale-90
             transition-all duration-150
             touch-manipulation
@@ -225,13 +219,19 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
           ←
         </button>
 
-        {/* Ícono del nivel */}
-        <span className="text-3xl" role="img" aria-hidden="true">
-          {level.icon}
-        </span>
-
-        {/* Spacer para centrar el ícono */}
-        <div className="w-12" />
+        <div className="flex flex-col gap-0.5 min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <span className="text-xl" role="img" aria-hidden="true">
+              {level.icon}
+            </span>
+            <h1 className="text-sm font-bold text-foreground truncate">
+              {tNames(level.id)}
+            </h1>
+          </div>
+          <p className="text-xs text-foreground/50 leading-snug line-clamp-2">
+            {tDesc(level.id)}
+          </p>
+        </div>
       </header>
 
       {/* ── Escenario ──────────────────────── */}
@@ -243,8 +243,11 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
         />
       </section>
 
-      {/* ── Carril del programa ────────────── */}
+      {/* ── Etiqueta + Carril del programa ──── */}
       <section className="shrink-0">
+        <p className="text-[10px] font-medium uppercase tracking-wide text-foreground/30 mb-1 px-1">
+          {tGame('programArea')}
+        </p>
         <ProgramLane
           program={state.program}
           currentStep={state.currentStep}
@@ -257,8 +260,11 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
         />
       </section>
 
-      {/* ── Bandeja + Controles ─────────────── */}
-      <section className="shrink-0 flex flex-col gap-3 pb-2">
+      {/* ── Etiqueta + Bandeja + Controles ──── */}
+      <section className="shrink-0 flex flex-col gap-2 pb-2">
+        <p className="text-[10px] font-medium uppercase tracking-wide text-foreground/30 px-1">
+          {tGame('blocksAvailable')}
+        </p>
         <BlockTray
           allowedActions={level.allowedActions}
           canAdd={game.canAddBlock}
@@ -294,6 +300,9 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
         onDismiss={handleReset}
         autoDismissMs={state.uiState === GameUIState.FAIL ? 2000 : 0}
       />
+
+      {/* ── Guía para padres ───────────────── */}
+      <ParentGuide instructions={level.parentInstructions} />
     </div>
   );
 }

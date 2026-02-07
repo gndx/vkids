@@ -3,6 +3,7 @@
 interface WorldCardProps {
   icon: string;
   label: string;
+  description: string;
   colorClass: string;
   unlocked: boolean;
   onClick: () => void;
@@ -11,13 +12,13 @@ interface WorldCardProps {
 /**
  * Tarjeta de un mundo en la pantalla Home.
  *
- * - Target grande (para dedos pequeños)
- * - Ícono grande + color de fondo temático
- * - Si está bloqueado, muestra candado y se atenúa
+ * Muestra ícono, nombre visible y descripción breve.
+ * Si está bloqueado, muestra candado y se atenúa.
  */
 export function WorldCard({
   icon,
   label,
+  description,
   colorClass,
   unlocked,
   onClick,
@@ -28,19 +29,23 @@ export function WorldCard({
       disabled={!unlocked}
       aria-label={label}
       className={`
-        flex flex-col items-center justify-center gap-2
-        aspect-square rounded-[var(--radius-card)]
+        flex flex-col items-center justify-start gap-2
+        rounded-(--radius-card)
         ${colorClass}
-        ${unlocked ? 'shadow-lg active:scale-95' : 'opacity-40 grayscale'}
+        ${unlocked ? 'shadow-lg active:scale-[0.97]' : 'opacity-40 grayscale'}
         transition-all duration-200
-        p-4
+        p-4 text-center
       `}
     >
-      <span className="text-5xl" role="img" aria-hidden="true">
+      <span className="text-4xl" role="img" aria-hidden="true">
         {unlocked ? icon : '🔒'}
       </span>
-      {/* Label solo visible en modo screen reader (sin texto visual para el niño) */}
-      <span className="sr-only">{label}</span>
+      <span className="text-sm font-semibold text-foreground/90 leading-tight">
+        {label}
+      </span>
+      <span className="text-[11px] text-foreground/50 leading-snug line-clamp-3">
+        {description}
+      </span>
     </button>
   );
 }

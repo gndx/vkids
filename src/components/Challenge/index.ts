@@ -8,3 +8,4 @@ export { ProgramLane } from './ProgramLane';
 export { BigControls } from './BigControls';
 export { RepeatSelector } from './RepeatSelector';
 export { FeedbackOverlay } from './FeedbackOverlay';
+export { ParentGuide } from './ParentGuide';

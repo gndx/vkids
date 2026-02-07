@@ -7,17 +7,15 @@ import { WorldCard } from './WorldCard';
 /**
  * Selector de mundos — pantalla Home.
  *
- * Muestra los 3 mundos como tarjetas grandes con íconos.
- * El niño toca un mundo para entrar.
- * Solo el primer mundo está desbloqueado inicialmente.
+ * Muestra los 3 mundos como tarjetas con ícono, nombre y descripción.
  *
  * TODO (Fase 5): leer progreso de localStorage para desbloqueo real.
  */
 
 const WORLDS = [
-  { id: 'bedroom', icon: '🧸', colorClass: 'bg-world-bedroom', unlocked: true },
-  { id: 'street', icon: '🚦', colorClass: 'bg-world-street', unlocked: true },
-  { id: 'bubbles', icon: '🫧', colorClass: 'bg-world-bubbles', unlocked: true },
+  { id: 'bedroom', icon: '🧸', colorClass: 'bg-world-bedroom', descKey: 'bedroomDesc', unlocked: true },
+  { id: 'street', icon: '🚦', colorClass: 'bg-world-street', descKey: 'streetDesc', unlocked: true },
+  { id: 'bubbles', icon: '🫧', colorClass: 'bg-world-bubbles', descKey: 'bubblesDesc', unlocked: true },
 ] as const;
 
 export function WorldSelector() {
@@ -31,6 +29,7 @@ export function WorldSelector() {
           key={world.id}
           icon={world.icon}
           label={t(world.id)}
+          description={t(world.descKey)}
           colorClass={world.colorClass}
           unlocked={world.unlocked}
           onClick={() => {

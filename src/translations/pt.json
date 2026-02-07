@@ -1,6 +1,8 @@
 {
   "Home": {
     "title": "Missões de Lógica",
+    "subtitle": "Aprenda a pensar passo a passo com desafios divertidos",
+    "chooseWorld": "Escolha um mundo para começar",
     "playLabel": "Jogar",
     "settingsLabel": "Configurações"
   },
@@ -8,7 +10,44 @@
     "bedroom": "Quarto",
     "street": "Rua",
     "bubbles": "Bolhas",
-    "locked": "Bloqueado"
+    "locked": "Bloqueado",
+    "bedroomDesc": "Leve o gatinho até o ursinho. Aprenda a dar instruções em ordem.",
+    "streetDesc": "Atravesse a rua no semáforo. Aprenda a esperar e observar antes de agir.",
+    "bubblesDesc": "Faça bolhas de sabão para o cachorrinho. Aprenda a repetir ações."
+  },
+  "WorldPage": {
+    "selectLevel": "Escolha um nível",
+    "bedroomIntro": "No quarto do gatinho tem brinquedos por todos os lados. Ajude-o a chegar até seu ursinho favorito dando instruções passo a passo.",
+    "streetIntro": "A criança precisa atravessar a rua. Mas primeiro tem que olhar o semáforo e esperar o verde. Segurança em primeiro lugar!",
+    "bubblesIntro": "É hora de brincar com bolhas! Sopre para encher o ar de bolhas de sabão e fazer o cachorrinho rir. Descubra como repetir ações."
+  },
+  "LevelNames": {
+    "bedroom-1-1": "Três passinhos",
+    "bedroom-1-2": "Um pouco mais longe",
+    "bedroom-1-3": "Hora de virar!",
+    "bedroom-1-4": "Caminho com curvas",
+    "street-2-1": "Espere o verde",
+    "street-2-2": "Olhe primeiro",
+    "street-2-3": "Travessia longa",
+    "street-2-4": "Dois semáforos",
+    "bubbles-3-1": "Duas bolhinhas",
+    "bubbles-3-2": "Três bolhas",
+    "bubbles-3-3": "Mais bolhas!",
+    "bubbles-3-4": "Festa de bolhas!"
+  },
+  "LevelDescriptions": {
+    "bedroom-1-1": "Coloque 3 blocos de avançar para o gatinho chegar ao ursinho.",
+    "bedroom-1-2": "O ursinho está mais longe. Precisa de 4 passos.",
+    "bedroom-1-3": "O ursinho não está em linha reta. Use o bloco de virar.",
+    "bedroom-1-4": "Tem uma pedra no caminho. Encontre outra rota combinando avançar e virar.",
+    "street-2-1": "Espere o semáforo ficar verde e depois atravesse a rua.",
+    "street-2-2": "Primeiro olhe o semáforo, depois espere o verde e atravesse.",
+    "street-2-3": "A rua é mais larga. Olhe, espere e ande muitos passos.",
+    "street-2-4": "Tem dois semáforos. Precisa esperar o verde duas vezes.",
+    "bubbles-3-1": "Sopre duas vezes para fazer duas bolhas.",
+    "bubbles-3-2": "Faça 3 bolhas. Pode soprar 3 vezes ou usar o bloco de repetir.",
+    "bubbles-3-3": "Faça 4 bolhas. Use repetir para ser mais rápido.",
+    "bubbles-3-4": "Faça 5 bolhas com apenas 3 blocos. Precisa usar repetir!"
   },
   "Game": {
     "play": "Executar",
@@ -16,7 +55,12 @@
     "listen": "Ouvir missão",
     "success": "Conseguiu!",
     "fail": "Quase… Tente de novo!",
-    "empty": "Arraste os blocos aqui"
+    "empty": "Arraste os blocos aqui",
+    "missionLabel": "Sua missão",
+    "blocksAvailable": "Blocos disponíveis",
+    "programArea": "Seu programa",
+    "clear": "Apagar tudo",
+    "nextLevel": "Próximo nível"
   },
   "Actions": {
     "move": "Avançar",
@@ -42,6 +86,15 @@
     "noLimit": "Sem limite",
     "minutes": "minutos",
     "back": "Voltar"
+  },
+  "ParentGuide": {
+    "title": "Guia para pais",
+    "conceptLabel": "O que ensina?",
+    "howToLabel": "Como orientar?",
+    "blocksLabel": "Blocos disponíveis",
+    "tipLabel": "Dica",
+    "showGuide": "Ver guia para pais",
+    "hideGuide": "Ocultar guia"
   },
   "Levels": {
     "bedroom": {

@@ -1,6 +1,8 @@
 {
   "Home": {
     "title": "Misiones de Lógica",
+    "subtitle": "Aprende a pensar paso a paso con retos divertidos",
+    "chooseWorld": "Elige un mundo para empezar",
     "playLabel": "Jugar",
     "settingsLabel": "Ajustes"
   },
@@ -8,7 +10,44 @@
     "bedroom": "Habitación",
     "street": "Calle",
     "bubbles": "Burbujas",
-    "locked": "Bloqueado"
+    "locked": "Bloqueado",
+    "bedroomDesc": "Lleva al gatito con su osito. Aprende a dar instrucciones en orden.",
+    "streetDesc": "Cruza la calle con el semáforo. Aprende a esperar y observar antes de actuar.",
+    "bubblesDesc": "Haz burbujas de jabón para el perrito. Aprende a repetir acciones."
+  },
+  "WorldPage": {
+    "selectLevel": "Elige un nivel",
+    "bedroomIntro": "En la habitación del gatito hay juguetes por todas partes. Ayúdalo a llegar hasta su osito favorito dándole instrucciones paso a paso.",
+    "streetIntro": "El niño necesita cruzar la calle. Pero primero hay que mirar el semáforo y esperar a que esté verde. ¡La seguridad es lo primero!",
+    "bubblesIntro": "¡Es hora de jugar con burbujas! Sopla para llenar el aire de pompas de jabón y hacer reír al perrito. Descubre cómo repetir acciones."
+  },
+  "LevelNames": {
+    "bedroom-1-1": "Tres pasitos",
+    "bedroom-1-2": "Un poco más lejos",
+    "bedroom-1-3": "¡Hay que girar!",
+    "bedroom-1-4": "Camino con curvas",
+    "street-2-1": "Espera el verde",
+    "street-2-2": "Mira primero",
+    "street-2-3": "Cruce largo",
+    "street-2-4": "Dos semáforos",
+    "bubbles-3-1": "Dos burbujitas",
+    "bubbles-3-2": "Tres burbujas",
+    "bubbles-3-3": "¡Más burbujas!",
+    "bubbles-3-4": "¡Fiesta de burbujas!"
+  },
+  "LevelDescriptions": {
+    "bedroom-1-1": "Pon 3 bloques de avanzar para que el gatito llegue al osito.",
+    "bedroom-1-2": "El osito está más lejos. Necesitas 4 pasos.",
+    "bedroom-1-3": "El osito no está en línea recta. Usa el bloque de girar.",
+    "bedroom-1-4": "Hay una roca en el camino. Busca otra ruta combinando avanzar y girar.",
+    "street-2-1": "Espera a que el semáforo esté verde y luego cruza la calle.",
+    "street-2-2": "Primero mira el semáforo, después espera el verde y cruza.",
+    "street-2-3": "La calle es más ancha. Mira, espera y avanza muchos pasos.",
+    "street-2-4": "Hay dos semáforos. Tienes que esperar el verde dos veces.",
+    "bubbles-3-1": "Sopla dos veces para hacer dos burbujas.",
+    "bubbles-3-2": "Haz 3 burbujas. Puedes soplar 3 veces o usar el bloque de repetir.",
+    "bubbles-3-3": "Haz 4 burbujas. Usa repetir para ser más rápido.",
+    "bubbles-3-4": "Haz 5 burbujas con solo 3 bloques. ¡Necesitas usar repetir!"
   },
   "Game": {
     "play": "Ejecutar",
@@ -16,7 +55,12 @@
     "listen": "Escuchar misión",
     "success": "¡Lo lograste!",
     "fail": "Casi… ¡Inténtalo de nuevo!",
-    "empty": "Arrastra los bloques aquí"
+    "empty": "Arrastra los bloques aquí",
+    "missionLabel": "Tu misión",
+    "blocksAvailable": "Bloques disponibles",
+    "programArea": "Tu programa",
+    "clear": "Borrar todo",
+    "nextLevel": "Siguiente nivel"
   },
   "Actions": {
     "move": "Avanzar",
@@ -42,6 +86,15 @@
     "noLimit": "Sin límite",
     "minutes": "minutos",
     "back": "Volver"
+  },
+  "ParentGuide": {
+    "title": "Guía para padres",
+    "conceptLabel": "¿Qué aprende?",
+    "howToLabel": "¿Cómo guiarlo?",
+    "blocksLabel": "Bloques disponibles",
+    "tipLabel": "Consejo",
+    "showGuide": "Ver guía para padres",
+    "hideGuide": "Ocultar guía"
   },
   "Levels": {
     "bedroom": {
