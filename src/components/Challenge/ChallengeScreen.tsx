@@ -8,7 +8,8 @@ import { GameUIState } from '@/modules/ui/ui-state';
 import { getNextLevel } from '@/modules/levels/level-catalog';
 
 import { useGameState } from '@/hooks/useGameState';
-import { useMiniRunner, type SimulationSnapshot } from '@/hooks/useMiniRunner';
+import { useRunner } from '@/hooks/useRunner';
+import type { WorldSnapshot, FailPayload, RunnerEvent } from '@/modules/runner';
 
 import { SceneViewport } from './SceneViewport';
 import { BlockTray } from './BlockTray';
@@ -17,14 +18,18 @@ import { BigControls } from './BigControls';
 import { RepeatSelector } from './RepeatSelector';
 import { FeedbackOverlay } from './FeedbackOverlay';
 
-import type { GridPosition, Direction } from '@/types/grid';
-
 interface ChallengeScreenProps {
   level: LevelDefinition;
 }
 
 /**
  * Pantalla completa de un reto.
+ *
+ * Fase 3: Integra el RunnerEngine completo para:
+ * - Animación determinista paso a paso.
+ * - Semáforos con ciclos reales (rojo ↔ verde).
+ * - Entidades reactivas (burbujas, NPCs).
+ * - Eventos emitidos para futura integración con audio (Fase 4).
  *
  * Layout "una acción por pantalla":
  * ┌──────────────────────┐
@@ -44,15 +49,27 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
 
   /* ── Estado del juego ────────────────────── */
   const game = useGameState(level);
-  const { state, addBlock, removeBlock, reorderBlock, updateRepeat, clearProgram, startRun, stepForward, setSuccess, setFail, reset } = game;
+  const {
+    state,
+    addBlock,
+    removeBlock,
+    reorderBlock,
+    updateRepeat,
+    clearProgram,
+    startRun,
+    stepForward,
+    setSuccess,
+    setFail,
+    reset,
+  } = game;
 
-  /* ── Mini-runner ─────────────────────────── */
-  const runner = useMiniRunner({ stepDelayMs: 500 });
-
-  /* ── Estado de animación del personaje ───── */
-  const [playerPos, setPlayerPos] = useState<GridPosition>(level.playerStart);
-  const [playerDir, setPlayerDir] = useState<Direction>(level.playerStartDirection);
-  const [createdItems, setCreatedItems] = useState(0);
+  /* ── Runner (Fase 3) ─────────────────────── */
+  const runner = useRunner(level, {
+    config: { stepDelayMs: 500, moveAnimationMs: 400, turnAnimationMs: 300 },
+    onEvent: handleRunnerEvent,
+    onSuccess: handleRunnerSuccess,
+    onFail: handleRunnerFail,
+  });
 
   /* ── Selector de repeat ──────────────────── */
   const [repeatSelector, setRepeatSelector] = useState<{
@@ -60,19 +77,44 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
     currentCount: number;
   } | null>(null);
 
-  /* ── Reset posición al cambiar de nivel ──── */
+  /* ── Reset estado visual al cambiar de nivel ─ */
   useEffect(() => {
-    setPlayerPos(level.playerStart);
-    setPlayerDir(level.playerStartDirection);
-    setCreatedItems(0);
-  }, [level]);
+    runner.reset();
+  }, [level]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* ── Handlers ────────────────────────────── */
+  /* ── Callbacks del Runner ────────────────── */
+
+  function handleRunnerEvent(event: RunnerEvent) {
+    // Sincronizar paso actual con el game state
+    if (event.type === 'step_start') {
+      stepForward();
+    }
+
+    // Log para debug (Fase 4 conectará audio aquí)
+    if (event.type === 'traffic_light_change') {
+      console.log('[Runner] Semáforo cambió:', event.payload);
+    }
+    if (event.type === 'bubble_create') {
+      console.log('[Runner] Burbuja creada:', event.payload);
+    }
+  }
+
+  function handleRunnerSuccess() {
+    setSuccess();
+  }
+
+  function handleRunnerFail(
+    _: WorldSnapshot,
+    failInfo: FailPayload | undefined,
+  ) {
+    setFail(failInfo?.failedAtBlock);
+  }
+
+  /* ── Handlers de UI ──────────────────────── */
 
   const handleBlockTap = useCallback(
     (actionId: ActionId) => {
       if (actionId === 'REPEAT') {
-        // Agregar con count default y abrir selector
         addBlock(actionId, 2);
       } else {
         addBlock(actionId);
@@ -85,7 +127,7 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
     (instanceId: string, currentCount: number) => {
       setRepeatSelector({ instanceId, currentCount });
     },
-    [],
+    [setRepeatSelector],
   );
 
   const handleRepeatChange = useCallback(
@@ -100,73 +142,26 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
   const handlePlay = useCallback(async () => {
     if (!game.canRun) return;
 
-    // Reset posición visual
-    setPlayerPos(level.playerStart);
-    setPlayerDir(level.playerStartDirection);
-    setCreatedItems(0);
-
     startRun();
 
-    await runner.run(level, state.program, {
-      onStep: (snap: SimulationSnapshot) => {
-        setPlayerPos(snap.position);
-        setPlayerDir(snap.direction);
-        setCreatedItems(snap.createdItems);
-        stepForward();
-      },
-      onComplete: (snap: SimulationSnapshot) => {
-        setPlayerPos(snap.position);
-        setPlayerDir(snap.direction);
-        setCreatedItems(snap.createdItems);
-
-        if (snap.success) {
-          setSuccess();
-        } else {
-          // Mapear el failedAtStep al índice original del programa
-          setFail(snap.failedAtStep >= 0 ? findOriginalIndex(snap.failedAtStep) : undefined);
-        }
-      },
-    });
-  }, [game.canRun, level, state.program, startRun, runner, stepForward, setSuccess, setFail]);
-
-  /**
-   * Mapea un índice expandido al índice del bloque original en el programa.
-   * Simplificado para Fase 2.
-   */
-  function findOriginalIndex(expandedIndex: number): number {
-    let count = 0;
-    for (let i = 0; i < state.program.length; i++) {
-      const entry = state.program[i];
-      if (entry.actionId === 'REPEAT') {
-        const repeatCount = entry.repeatCount ?? 2;
-        count += repeatCount - 1;
-      } else {
-        count++;
-      }
-      if (count > expandedIndex) return i;
-    }
-    return state.program.length - 1;
-  }
+    // Ejecutar con el RunnerEngine completo
+    await runner.run(state.program);
+  }, [game.canRun, startRun, runner, state.program]);
 
   const handleReset = useCallback(() => {
     runner.abort();
-    setPlayerPos(level.playerStart);
-    setPlayerDir(level.playerStartDirection);
-    setCreatedItems(0);
+    runner.reset();
     reset();
-  }, [runner, level, reset]);
+  }, [runner, reset]);
 
   const handleClear = useCallback(() => {
     runner.abort();
-    setPlayerPos(level.playerStart);
-    setPlayerDir(level.playerStartDirection);
-    setCreatedItems(0);
+    runner.reset();
     clearProgram();
-  }, [runner, level, clearProgram]);
+  }, [runner, clearProgram]);
 
   const handleReplayAudio = useCallback(() => {
     // Fase 4 implementará el audio engine real
-    // Por ahora, feedback visual
     console.log('[Audio] Reproducir intro:', level.introAudioKey);
   }, [level.introAudioKey]);
 
@@ -175,7 +170,6 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
     if (next) {
       router.push(`/challenge/${next.id}`);
     } else {
-      // Último nivel del mundo → volver al mundo
       router.push(`/world/${level.worldId}`);
     }
   }, [level, router]);
@@ -217,10 +211,8 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
       <section className="flex-1 flex items-center justify-center min-h-0">
         <SceneViewport
           level={level}
-          playerPosition={playerPos}
-          playerDirection={playerDir}
+          worldSnapshot={runner.worldSnapshot}
           uiState={state.uiState}
-          createdItems={createdItems}
         />
       </section>
 

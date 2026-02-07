@@ -1,55 +1,77 @@
 'use client';
 
 import type { LevelDefinition } from '@/types/level';
-import type { GridPosition, Direction } from '@/types/grid';
+import type { Direction } from '@/types/grid';
+import type { WorldSnapshot, RuntimeEntity, PlayerAnimation } from '@/modules/runner';
 import { GameUIState } from '@/modules/ui/ui-state';
 
 interface SceneViewportProps {
   level: LevelDefinition;
-  /** Posición actual del personaje (animada durante ejecución) */
-  playerPosition: GridPosition;
-  /** Dirección actual del personaje */
-  playerDirection: Direction;
-  /** Estado de la UI para mostrar efectos */
+  /** Snapshot del mundo desde el RunnerEngine (null = estado inicial) */
+  worldSnapshot: WorldSnapshot | null;
+  /** Estado de la UI para mostrar efectos globales */
   uiState: GameUIState;
-  /** Ítems creados (burbujas, etc.) */
-  createdItems?: number;
 }
 
 /**
  * Escenario animado del reto — grid visual con personaje, objetivo y decoraciones.
  *
+ * Fase 3: Ahora consume WorldSnapshots del RunnerEngine para:
+ * - Posición y dirección del personaje con animaciones contextuales.
+ * - Entidades reactivas (semáforo con ciclo, burbujas, NPC feliz).
+ * - Animaciones de estado (walking, turning, blowing, waiting, etc.).
+ *
  * Principios:
  * - Solo íconos grandes, sin texto.
- * - Animaciones suaves para el personaje.
+ * - Animaciones suaves y deterministas.
  * - Fondo temático según el mundo.
  */
 export function SceneViewport({
   level,
-  playerPosition,
-  playerDirection,
+  worldSnapshot,
   uiState,
-  createdItems = 0,
 }: SceneViewportProps) {
-  const { gridSize, scene, goal } = level;
+  const { gridSize, scene, goal, obstacles } = level;
 
-  /* Mapa rápido de posiciones decorativas y entidades */
+  /* ── Datos del snapshot o valores iniciales ── */
+  const playerPos = worldSnapshot?.player.position ?? level.playerStart;
+  const playerDir = worldSnapshot?.player.direction ?? level.playerStartDirection;
+  const playerAnim = worldSnapshot?.player.animation ?? 'idle';
+  const entities = worldSnapshot?.entities ?? [];
+  const createdItems = worldSnapshot?.createdItems ?? 0;
+
+  /* ── Mapas para lookup rápido ────────────── */
   const decorationMap = new Map<string, string>();
   for (const dec of scene.decorations) {
     decorationMap.set(`${dec.position.col},${dec.position.row}`, dec.sprite);
   }
 
-  const entityMap = new Map<string, (typeof scene.entities)[number]>();
-  for (const ent of scene.entities) {
+  const entityMap = new Map<string, RuntimeEntity>();
+  for (const ent of entities) {
     entityMap.set(`${ent.position.col},${ent.position.row}`, ent);
   }
 
+  // Fallback: usar definiciones del nivel si no hay snapshot
+  if (entities.length === 0) {
+    for (const ent of scene.entities) {
+      entityMap.set(`${ent.position.col},${ent.position.row}`, {
+        id: ent.id,
+        type: ent.type,
+        position: { ...ent.position },
+        direction: ent.direction ?? 'up',
+        sprite: ent.sprite,
+        state: ent.initialState,
+        props: { ...ent.props },
+      });
+    }
+  }
+
   const obstacleSet = new Set<string>();
-  for (const obs of level.obstacles) {
+  for (const obs of obstacles) {
     obstacleSet.add(`${obs.col},${obs.row}`);
   }
 
-  /* Dirección a rotación del sprite del jugador */
+  /* ── Helpers de animación ────────────────── */
   const directionRotation: Record<Direction, string> = {
     up: 'rotate-0',
     right: 'rotate-90',
@@ -57,7 +79,9 @@ export function SceneViewport({
     left: '-rotate-90',
   };
 
-  /* Calcular tamaño de celda basado en el grid */
+  const playerAnimClass = getPlayerAnimationClass(playerAnim, uiState);
+  const playerTransition = getPlayerTransitionClass(playerAnim);
+
   const maxCols = gridSize.cols;
   const maxRows = gridSize.rows;
 
@@ -88,7 +112,7 @@ export function SceneViewport({
           Array.from({ length: maxCols }).map((_, col) => {
             const key = `${col},${row}`;
             const isPlayer =
-              playerPosition.col === col && playerPosition.row === row;
+              playerPos.col === col && playerPos.row === row;
             const decoration = decorationMap.get(key);
             const entity = entityMap.get(key);
             const isObstacle = obstacleSet.has(key);
@@ -133,20 +157,10 @@ export function SceneViewport({
 
                 {/* Entidad interactiva */}
                 {entity && !isPlayer && (
-                  <span
-                    className={`
-                      text-xl md:text-3xl
-                      ${entity.type === 'target' ? 'animate-pulse' : ''}
-                      ${entity.type === 'npc' && createdItems >= (Number(entity.props?.happyAt) || 999) ? 'animate-bounce' : ''}
-                    `}
-                    role="img"
-                    aria-hidden="true"
-                  >
-                    {entity.type === 'npc' &&
-                    createdItems >= (Number(entity.props?.happyAt) || 999)
-                      ? '🐶✨'
-                      : entity.sprite}
-                  </span>
+                  <EntityRenderer
+                    entity={entity}
+                    createdItems={createdItems}
+                  />
                 )}
 
                 {/* Burbujas creadas en la zona */}
@@ -173,10 +187,9 @@ export function SceneViewport({
                   <span
                     className={`
                       text-2xl md:text-4xl z-10
-                      transition-all duration-500 ease-in-out
-                      ${directionRotation[playerDirection]}
-                      ${uiState === GameUIState.SUCCESS ? 'animate-bounce' : ''}
-                      ${uiState === GameUIState.FAIL ? 'animate-shake' : ''}
+                      ${playerTransition}
+                      ${directionRotation[playerDir]}
+                      ${playerAnimClass}
                     `}
                     role="img"
                     aria-label="Personaje"
@@ -197,7 +210,7 @@ export function SceneViewport({
         )}
       </div>
 
-      {/* Overlay de estado */}
+      {/* Overlay de estado global */}
       {uiState === GameUIState.SUCCESS && (
         <div className="absolute inset-0 bg-accent-success/20 rounded-(--radius-card) pointer-events-none flex items-center justify-center">
           <span className="text-6xl animate-bounce">🎉</span>
@@ -209,4 +222,168 @@ export function SceneViewport({
       )}
     </div>
   );
+}
+
+/* ══════════════════════════════════════════════════════════════
+ *  EntityRenderer — renderiza cada entidad según su tipo y estado
+ * ══════════════════════════════════════════════════════════════ */
+
+interface EntityRendererProps {
+  entity: RuntimeEntity;
+  createdItems: number;
+}
+
+function EntityRenderer({ entity, createdItems }: EntityRendererProps) {
+  switch (entity.type) {
+    case 'traffic_light':
+      return <TrafficLightEntity entity={entity} />;
+
+    case 'target':
+      return (
+        <span
+          className={`
+            text-xl md:text-3xl
+            ${entity.state === 'reached' ? 'animate-bounce' : 'animate-pulse'}
+          `}
+          role="img"
+          aria-hidden="true"
+        >
+          {entity.sprite}
+        </span>
+      );
+
+    case 'npc':
+      return <NpcEntity entity={entity} createdItems={createdItems} />;
+
+    case 'bubble_zone':
+      return (
+        <span
+          className={`
+            text-xl md:text-3xl opacity-50
+            ${entity.state === 'full' ? 'animate-bounce' : ''}
+          `}
+          role="img"
+          aria-hidden="true"
+        >
+          {entity.sprite}
+        </span>
+      );
+
+    default:
+      return (
+        <span className="text-xl md:text-3xl" role="img" aria-hidden="true">
+          {entity.sprite}
+        </span>
+      );
+  }
+}
+
+/* ── Semáforo con indicador visual de estado ── */
+
+function TrafficLightEntity({ entity }: { entity: RuntimeEntity }) {
+  const isGreen = entity.state === 'green';
+
+  return (
+    <div className="relative flex items-center justify-center">
+      <span
+        className={`
+          text-xl md:text-3xl
+          transition-all duration-500
+          ${isGreen ? 'scale-110' : 'scale-100'}
+        `}
+        role="img"
+        aria-hidden="true"
+      >
+        {entity.sprite}
+      </span>
+      {/* Indicador de color debajo del semáforo */}
+      <span
+        className={`
+          absolute -bottom-1 left-1/2 -translate-x-1/2
+          w-3 h-3 rounded-full
+          transition-all duration-500
+          ${isGreen ? 'bg-green-400 shadow-[0_0_8px_2px_rgba(74,222,128,0.6)]' : 'bg-red-400 shadow-[0_0_8px_2px_rgba(248,113,113,0.6)]'}
+        `}
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
+
+/* ── NPC con estado reactivo ── */
+
+function NpcEntity({
+  entity,
+  createdItems,
+}: {
+  entity: RuntimeEntity;
+  createdItems: number;
+}) {
+  const happyAt = (entity.props.happyAt as number) ?? 999;
+  const isHappy = entity.state === 'happy' || createdItems >= happyAt;
+
+  return (
+    <span
+      className={`
+        text-xl md:text-3xl
+        transition-all duration-300
+        ${isHappy ? 'animate-bounce' : ''}
+      `}
+      role="img"
+      aria-hidden="true"
+    >
+      {isHappy ? '🐶✨' : entity.sprite}
+    </span>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+ *  Helpers de animación del personaje
+ * ══════════════════════════════════════════════════════════════ */
+
+/**
+ * Clase CSS de animación según el estado del personaje.
+ */
+function getPlayerAnimationClass(
+  anim: PlayerAnimation,
+  uiState: GameUIState,
+): string {
+  // Los estados de UI override la animación del runner
+  if (uiState === GameUIState.SUCCESS) return 'animate-bounce';
+  if (uiState === GameUIState.FAIL) return 'animate-shake';
+
+  switch (anim) {
+    case 'walking':
+      return 'animate-subtle-pulse';
+    case 'turning':
+      return '';
+    case 'blowing':
+      return 'animate-subtle-pulse scale-110';
+    case 'waiting':
+      return 'animate-pulse opacity-80';
+    case 'looking':
+      return 'animate-pulse';
+    case 'celebrating':
+      return 'animate-bounce';
+    case 'sad':
+      return 'animate-shake';
+    case 'idle':
+    default:
+      return '';
+  }
+}
+
+/**
+ * Clase de transición CSS para el movimiento del personaje.
+ * Walking tiene transición más suave que turning.
+ */
+function getPlayerTransitionClass(anim: PlayerAnimation): string {
+  switch (anim) {
+    case 'walking':
+      return 'transition-all duration-400 ease-in-out';
+    case 'turning':
+      return 'transition-all duration-300 ease-in-out';
+    default:
+      return 'transition-all duration-500 ease-in-out';
+  }
 }
