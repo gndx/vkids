@@ -9,6 +9,7 @@ import { getNextLevel } from '@/modules/levels/level-catalog';
 
 import { useGameState } from '@/hooks/useGameState';
 import { useRunner } from '@/hooks/useRunner';
+import { useAudioEngine } from '@/hooks/useAudioEngine';
 import type { WorldSnapshot, FailPayload, RunnerEvent } from '@/modules/runner';
 
 import { SceneViewport } from './SceneViewport';
@@ -25,11 +26,13 @@ interface ChallengeScreenProps {
 /**
  * Pantalla completa de un reto.
  *
- * Fase 3: Integra el RunnerEngine completo para:
- * - Animación determinista paso a paso.
- * - Semáforos con ciclos reales (rojo ↔ verde).
- * - Entidades reactivas (burbujas, NPCs).
- * - Eventos emitidos para futura integración con audio (Fase 4).
+ * Fase 4: Integra el sistema de audio completo:
+ * - Narración de intro al entrar al nivel (TTS o audio pregrabado).
+ * - Tap en bloque reproduce su audio ("Avanzar", "Girar"…).
+ * - Narración paso a paso durante la ejecución ("uno… avanza… dos… gira…").
+ * - Feedback sonoro de éxito/fallo.
+ * - Botón 🎧 para repetir la misión.
+ * - Detección de soplido con el micrófono (Reto Burbujas).
  *
  * Layout "una acción por pantalla":
  * ┌──────────────────────┐
@@ -63,7 +66,17 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
     reset,
   } = game;
 
-  /* ── Runner (Fase 3) ─────────────────────── */
+  /* ── Audio Engine (Fase 4) ──────────────── */
+  const audio = useAudioEngine({
+    locale: 'es',
+    enabled: true,
+    config: {
+      ttsRate: 0.85,
+      ttsPitch: 1.15,
+    },
+  });
+
+  /* ── Runner ─────────────────────────────── */
   const runner = useRunner(level, {
     config: { stepDelayMs: 500, moveAnimationMs: 400, turnAnimationMs: 300 },
     onEvent: handleRunnerEvent,
@@ -77,9 +90,16 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
     currentCount: number;
   } | null>(null);
 
-  /* ── Reset estado visual al cambiar de nivel ─ */
+  /* ── Audio intro al entrar al nivel ─────── */
   useEffect(() => {
     runner.reset();
+
+    // Pequeño delay para que la UI se muestre antes de hablar
+    const timer = setTimeout(() => {
+      audio.playLevelIntro(level);
+    }, 600);
+
+    return () => clearTimeout(timer);
   }, [level]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ── Callbacks del Runner ────────────────── */
@@ -90,17 +110,13 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
       stepForward();
     }
 
-    // Log para debug (Fase 4 conectará audio aquí)
-    if (event.type === 'traffic_light_change') {
-      console.log('[Runner] Semáforo cambió:', event.payload);
-    }
-    if (event.type === 'bubble_create') {
-      console.log('[Runner] Burbuja creada:', event.payload);
-    }
+    // Conectar eventos del runner con el audio engine
+    audio.handleRunnerEvent(event);
   }
 
   function handleRunnerSuccess() {
     setSuccess();
+    // Audio de éxito se maneja en handleRunnerEvent → 'success'
   }
 
   function handleRunnerFail(
@@ -108,19 +124,23 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
     failInfo: FailPayload | undefined,
   ) {
     setFail(failInfo?.failedAtBlock);
+    // Audio de fallo se maneja en handleRunnerEvent → 'fail'
   }
 
   /* ── Handlers de UI ──────────────────────── */
 
   const handleBlockTap = useCallback(
     (actionId: ActionId) => {
+      // Reproducir audio del bloque al tocarlo
+      audio.playBlockAudio(actionId);
+
       if (actionId === 'REPEAT') {
         addBlock(actionId, 2);
       } else {
         addBlock(actionId);
       }
     },
-    [addBlock],
+    [addBlock, audio],
   );
 
   const handleRepeatTap = useCallback(
@@ -142,42 +162,49 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
   const handlePlay = useCallback(async () => {
     if (!game.canRun) return;
 
+    // Cancelar cualquier audio previo antes de ejecutar
+    audio.cancelAll();
+
     startRun();
 
     // Ejecutar con el RunnerEngine completo
     await runner.run(state.program);
-  }, [game.canRun, startRun, runner, state.program]);
+  }, [game.canRun, startRun, runner, state.program, audio]);
 
   const handleReset = useCallback(() => {
+    audio.cancelAll();
     runner.abort();
     runner.reset();
     reset();
-  }, [runner, reset]);
+  }, [runner, reset, audio]);
 
   const handleClear = useCallback(() => {
+    audio.cancelAll();
     runner.abort();
     runner.reset();
     clearProgram();
-  }, [runner, clearProgram]);
+  }, [runner, clearProgram, audio]);
 
   const handleReplayAudio = useCallback(() => {
-    // Fase 4 implementará el audio engine real
-    console.log('[Audio] Reproducir intro:', level.introAudioKey);
-  }, [level.introAudioKey]);
+    // Botón 🎧: reproducir intro del nivel
+    audio.replayMission();
+  }, [audio]);
 
   const handleNextLevel = useCallback(() => {
+    audio.cancelAll();
     const next = getNextLevel(level.id);
     if (next) {
       router.push(`/challenge/${next.id}`);
     } else {
       router.push(`/world/${level.worldId}`);
     }
-  }, [level, router]);
+  }, [level, router, audio]);
 
   const handleBack = useCallback(() => {
+    audio.cancelAll();
     runner.abort();
     router.push(`/world/${level.worldId}`);
-  }, [runner, level.worldId, router]);
+  }, [runner, level.worldId, router, audio]);
 
   /* ── Render ──────────────────────────────── */
   return (
@@ -238,6 +265,7 @@ export function ChallengeScreen({ level }: ChallengeScreenProps) {
           blocksRemaining={game.blocksRemaining}
           disabled={game.isRunning}
           onBlockTap={handleBlockTap}
+          onBlockAudio={audio.playBlockAudio}
         />
         <BigControls
           uiState={state.uiState}
