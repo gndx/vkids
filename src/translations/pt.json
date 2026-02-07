@@ -42,5 +42,79 @@
     "noLimit": "Sem limite",
     "minutes": "minutos",
     "back": "Voltar"
+  },
+  "Levels": {
+    "bedroom": {
+      "1-1": {
+        "intro": "Coloque os blocos em ordem. Leve o gatinho até o ursinho!",
+        "goal": "Leve o gatinho até o ursinho.",
+        "hint1": "O gatinho precisa andar para cima. Coloque avançar três vezes."
+      },
+      "1-2": {
+        "intro": "O ursinho está mais longe. Avance mais passos!",
+        "goal": "Leve o gatinho até o ursinho.",
+        "hint1": "Desta vez você precisa de quatro passos para cima."
+      },
+      "1-3": {
+        "intro": "Oh! O ursinho não está em linha reta. Você vai precisar virar!",
+        "goal": "Leve o gatinho até o ursinho virando no caminho.",
+        "hint1": "Avance um pouco, vire à direita, e depois avance mais.",
+        "hint2": "Avance, avance, vire, avance, avance."
+      },
+      "1-4": {
+        "intro": "Tem uma pedra no caminho. Encontre outro caminho até o ursinho!",
+        "goal": "Contorne a pedra e chegue ao ursinho.",
+        "hint1": "Tem uma pedra bloqueando. Contorne ela.",
+        "hint2": "Avance, vire, avance mais, vire de novo, avance."
+      }
+    },
+    "street": {
+      "2-1": {
+        "intro": "Primeiro espere o verde… quando estiver verde, ande.",
+        "goal": "Atravesse a rua quando o semáforo estiver verde.",
+        "hint1": "Primeiro espere o semáforo ficar verde, depois ande."
+      },
+      "2-2": {
+        "intro": "Antes de atravessar, olhe o semáforo! Depois espere o verde.",
+        "goal": "Olhe, espere e atravesse com cuidado.",
+        "hint1": "Primeiro olhe o semáforo, depois espere o verde.",
+        "hint2": "Olhe, espere verde, ande."
+      },
+      "2-3": {
+        "intro": "A rua é mais larga. Olhe, espere e ande muitos passos!",
+        "goal": "Atravesse esta rua longa quando estiver verde.",
+        "hint1": "É uma travessia longa. Olhe, espere e ande muitos passos."
+      },
+      "2-4": {
+        "intro": "Tem dois semáforos! Você precisa esperar o verde duas vezes.",
+        "goal": "Atravesse os dois semáforos para chegar à escola.",
+        "hint1": "Tem dois semáforos. Você precisa esperar o verde duas vezes.",
+        "hint2": "Depois da primeira travessia, espere o segundo semáforo."
+      }
+    },
+    "bubbles": {
+      "3-1": {
+        "intro": "Sopre para fazer duas bolhas e fazer o cachorrinho rir!",
+        "goal": "Faça duas bolhas.",
+        "hint1": "Coloque soprar duas vezes."
+      },
+      "3-2": {
+        "intro": "Queremos três bolhas. Pode colocar soprar três vezes… ou usar repetir.",
+        "goal": "Faça três bolhas.",
+        "hint1": "Pode soprar três vezes… ou usar o bloco de repetir.",
+        "hint2": "Coloque soprar e depois repetir com três pontos."
+      },
+      "3-3": {
+        "intro": "Quatro bolhas! Use repetir para ser mais rápido.",
+        "goal": "Faça quatro bolhas.",
+        "hint1": "Use repetir com quatro pontos para ser mais rápido."
+      },
+      "3-4": {
+        "intro": "Festa de bolhas! Faça cinco bolhas. Use repetir!",
+        "goal": "Faça cinco bolhas para a festa.",
+        "hint1": "Você precisa de cinco bolhas mas só pode colocar poucos blocos. Use repetir!",
+        "hint2": "Coloque soprar e repetir com cinco pontos."
+      }
+    }
   }
 }

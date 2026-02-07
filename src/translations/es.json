@@ -42,5 +42,79 @@
     "noLimit": "Sin límite",
     "minutes": "minutos",
     "back": "Volver"
+  },
+  "Levels": {
+    "bedroom": {
+      "1-1": {
+        "intro": "Pon los bloques en orden. ¡Lleva al gatito con el osito!",
+        "goal": "Lleva al gatito hasta el osito.",
+        "hint1": "El gatito necesita caminar hacia arriba. Pon tres veces avanzar."
+      },
+      "1-2": {
+        "intro": "El osito está más lejos. ¡Avanza más pasos!",
+        "goal": "Lleva al gatito hasta el osito.",
+        "hint1": "Esta vez necesitas cuatro pasos hacia arriba."
+      },
+      "1-3": {
+        "intro": "¡Oh! El osito no está en línea recta. ¡Tendrás que girar!",
+        "goal": "Lleva al gatito hasta el osito girando en el camino.",
+        "hint1": "Avanza un poco, gira a la derecha, y luego avanza más.",
+        "hint2": "Avanza, avanza, gira, avanza, avanza."
+      },
+      "1-4": {
+        "intro": "Hay una roca en el camino. ¡Busca otro camino al osito!",
+        "goal": "Rodea la roca y llega al osito.",
+        "hint1": "Hay una roca bloqueando. Rodéala.",
+        "hint2": "Avanza, gira, avanza más, gira otra vez, avanza."
+      }
+    },
+    "street": {
+      "2-1": {
+        "intro": "Primero espera el verde… cuando esté verde, camina.",
+        "goal": "Cruza la calle cuando el semáforo esté en verde.",
+        "hint1": "Primero espera que el semáforo cambie a verde, luego avanza."
+      },
+      "2-2": {
+        "intro": "Antes de cruzar, ¡mira el semáforo! Luego espera el verde.",
+        "goal": "Mira, espera y cruza con cuidado.",
+        "hint1": "Primero mira el semáforo, luego espera el verde.",
+        "hint2": "Mira, espera verde, camina."
+      },
+      "2-3": {
+        "intro": "La calle es más ancha. ¡Mira, espera y camina muchos pasos!",
+        "goal": "Cruza esta calle larga cuando esté en verde.",
+        "hint1": "Es un cruce largo. Mira, espera y camina muchos pasos."
+      },
+      "2-4": {
+        "intro": "¡Hay dos semáforos! Tienes que esperar el verde dos veces.",
+        "goal": "Cruza los dos semáforos para llegar a la escuela.",
+        "hint1": "Hay dos semáforos. Necesitas esperar el verde dos veces.",
+        "hint2": "Después del primer cruce, espera el segundo semáforo."
+      }
+    },
+    "bubbles": {
+      "3-1": {
+        "intro": "¡Sopla para hacer dos burbujas y hacer reír al perrito!",
+        "goal": "Haz dos burbujas.",
+        "hint1": "Pon soplar dos veces."
+      },
+      "3-2": {
+        "intro": "Queremos tres burbujas. Puedes poner soplar tres veces… o usar repetir.",
+        "goal": "Haz tres burbujas.",
+        "hint1": "Puedes soplar tres veces… o usar el bloque de repetir.",
+        "hint2": "Pon soplar y luego repetir con tres puntos."
+      },
+      "3-3": {
+        "intro": "¡Cuatro burbujas! Usa repetir para ser más rápido.",
+        "goal": "Haz cuatro burbujas.",
+        "hint1": "Usa repetir con cuatro puntos para ser más rápido."
+      },
+      "3-4": {
+        "intro": "¡Fiesta de burbujas! Haz cinco burbujas. ¡Usa repetir!",
+        "goal": "Haz cinco burbujas para la fiesta.",
+        "hint1": "Necesitas cinco burbujas pero solo puedes poner pocos bloques. ¡Usa repetir!",
+        "hint2": "Pon soplar y repetir con cinco puntos."
+      }
+    }
   }
 }

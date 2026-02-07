@@ -1,5 +1,5 @@
 import type { ActionId, ProgramEntry } from './actions';
-import type { GridPosition } from './grid';
+import type { GridPosition, Direction } from './grid';
 
 /**
  * Tipo de objetivo del nivel.
@@ -48,6 +48,55 @@ export interface Hint {
 }
 
 /**
+ * Decoración visual en una celda del grid.
+ * Elementos no interactivos que embellecen el escenario.
+ */
+export interface Decoration {
+  /** Posición en el grid */
+  position: GridPosition;
+  /** Ícono / sprite del elemento decorativo */
+  sprite: string;
+  /** Nombre descriptivo (debug) */
+  label: string;
+}
+
+/**
+ * Entidad interactiva del escenario (semáforo, objetivo, etc.).
+ */
+export interface EntityDefinition {
+  /** ID único de la entidad */
+  id: string;
+  /** Tipo de entidad */
+  type: 'target' | 'traffic_light' | 'bubble_zone' | 'item' | 'npc';
+  /** Posición en el grid */
+  position: GridPosition;
+  /** Dirección que mira la entidad */
+  direction?: Direction;
+  /** Ícono / sprite */
+  sprite: string;
+  /** Estado inicial */
+  initialState: string;
+  /** Propiedades extra por tipo */
+  props?: Record<string, unknown>;
+}
+
+/**
+ * Configuración visual del escenario de un nivel.
+ */
+export interface SceneConfig {
+  /** Color de fondo del escenario (Tailwind class) */
+  backgroundColor: string;
+  /** Sprite/ícono del personaje jugable */
+  playerSprite: string;
+  /** Decoraciones (elementos visuales no interactivos) */
+  decorations: Decoration[];
+  /** Entidades interactivas */
+  entities: EntityDefinition[];
+  /** Sprite de fondo por celda (ej: "tapete", "asfalto") */
+  floorTile?: string;
+}
+
+/**
  * Definición completa de un nivel del juego.
  */
 export interface LevelDefinition {
@@ -70,7 +119,9 @@ export interface LevelDefinition {
   /** Posición inicial del personaje */
   playerStart: GridPosition;
   /** Dirección inicial del personaje */
-  playerStartDirection: 'up' | 'down' | 'left' | 'right';
+  playerStartDirection: Direction;
+  /** Configuración visual del escenario */
+  scene: SceneConfig;
   /** Objetivo del nivel */
   goal: Goal;
   /** Soluciones válidas */
@@ -93,6 +144,8 @@ export interface World {
   icon: string;
   /** Nombre interno (no se muestra al niño) */
   name: string;
+  /** Color temático (Tailwind class) */
+  themeColor: string;
   /** Niveles del mundo ordenados */
   levels: LevelDefinition[];
 }

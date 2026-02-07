@@ -42,5 +42,79 @@
     "noLimit": "No limit",
     "minutes": "minutes",
     "back": "Back"
+  },
+  "Levels": {
+    "bedroom": {
+      "1-1": {
+        "intro": "Put the blocks in order. Take the kitty to the teddy bear!",
+        "goal": "Take the kitty to the teddy bear.",
+        "hint1": "The kitty needs to walk up. Put move three times."
+      },
+      "1-2": {
+        "intro": "The teddy bear is further away. Move more steps!",
+        "goal": "Take the kitty to the teddy bear.",
+        "hint1": "This time you need four steps up."
+      },
+      "1-3": {
+        "intro": "Oh! The teddy bear is not in a straight line. You'll need to turn!",
+        "goal": "Take the kitty to the teddy bear by turning on the way.",
+        "hint1": "Move forward a bit, turn right, then move forward more.",
+        "hint2": "Move, move, turn, move, move."
+      },
+      "1-4": {
+        "intro": "There's a rock in the way. Find another path to the teddy bear!",
+        "goal": "Go around the rock and reach the teddy bear.",
+        "hint1": "There's a rock blocking the way. Go around it.",
+        "hint2": "Move, turn, move more, turn again, move."
+      }
+    },
+    "street": {
+      "2-1": {
+        "intro": "First wait for green… when it's green, walk.",
+        "goal": "Cross the street when the traffic light is green.",
+        "hint1": "First wait for the light to turn green, then walk."
+      },
+      "2-2": {
+        "intro": "Before crossing, look at the traffic light! Then wait for green.",
+        "goal": "Look, wait and cross carefully.",
+        "hint1": "First look at the traffic light, then wait for green.",
+        "hint2": "Look, wait green, walk."
+      },
+      "2-3": {
+        "intro": "The street is wider. Look, wait and walk many steps!",
+        "goal": "Cross this long street when it's green.",
+        "hint1": "It's a long crossing. Look, wait and walk many steps."
+      },
+      "2-4": {
+        "intro": "There are two traffic lights! You have to wait for green twice.",
+        "goal": "Cross both traffic lights to reach the school.",
+        "hint1": "There are two traffic lights. You need to wait for green twice.",
+        "hint2": "After the first crossing, wait for the second traffic light."
+      }
+    },
+    "bubbles": {
+      "3-1": {
+        "intro": "Blow to make two bubbles and make the puppy laugh!",
+        "goal": "Make two bubbles.",
+        "hint1": "Put blow twice."
+      },
+      "3-2": {
+        "intro": "We want three bubbles. You can put blow three times… or use repeat.",
+        "goal": "Make three bubbles.",
+        "hint1": "You can blow three times… or use the repeat block.",
+        "hint2": "Put blow and then repeat with three dots."
+      },
+      "3-3": {
+        "intro": "Four bubbles! Use repeat to be faster.",
+        "goal": "Make four bubbles.",
+        "hint1": "Use repeat with four dots to be faster."
+      },
+      "3-4": {
+        "intro": "Bubble party! Make five bubbles. Use repeat!",
+        "goal": "Make five bubbles for the party.",
+        "hint1": "You need five bubbles but can only place a few blocks. Use repeat!",
+        "hint2": "Put blow and repeat with five dots."
+      }
+    }
   }
 }

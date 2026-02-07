@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { getMessages } from 'next-intl/server';
-import { getLocale } from 'next-intl/server';
+import { getMessages, getLocale, getTimeZone } from 'next-intl/server';
 import { IntlProvider } from '@/components/IntlProvider/IntlProvider';
 import './globals.css';
 
@@ -26,11 +25,15 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [messages, locale] = await Promise.all([getMessages(), getLocale()]);
+  const [messages, locale, timeZone] = await Promise.all([
+    getMessages(),
+    getLocale(),
+    getTimeZone(),
+  ]);
   return (
     <html lang={locale}>
       <body className="antialiased font-game touch-manipulation">
-        <IntlProvider messages={messages} locale={locale}>
+        <IntlProvider messages={messages} locale={locale} timeZone={timeZone}>
           {children}
         </IntlProvider>
       </body>
