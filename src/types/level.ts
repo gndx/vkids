@@ -1,0 +1,108 @@
+import type { ActionId, ProgramEntry } from './actions';
+import type { GridPosition } from './grid';
+
+/**
+ * Tipo de objetivo del nivel.
+ */
+export type GoalType =
+  /** Llegar a una posición objetivo */
+  | 'reach_target'
+  /** Crear N ítems (ej: burbujas) */
+  | 'create_items'
+  /** Cruzar sin fallar (ej: semáforo) */
+  | 'survive';
+
+/**
+ * Definición del objetivo de un nivel.
+ */
+export interface Goal {
+  type: GoalType;
+  /** Posición objetivo (para reach_target) */
+  targetPosition?: GridPosition;
+  /** Cantidad de ítems requeridos (para create_items) */
+  requiredCount?: number;
+  /** Descripción visual / audio key del objetivo */
+  audioKey: string;
+}
+
+/**
+ * Solución válida para un nivel (puede haber varias).
+ */
+export interface Solution {
+  /** Secuencia de acciones que resuelve el nivel */
+  steps: ActionId[];
+  /** ¿Es la solución óptima? */
+  isOptimal: boolean;
+}
+
+/**
+ * Pista para ayudar al niño cuando falla.
+ */
+export interface Hint {
+  /** Audio key para la pista hablada */
+  audioKey: string;
+  /** Índice del bloque a resaltar (0-based) */
+  highlightBlockIndex?: number;
+  /** Mensaje visual (solo para modo adulto/debug) */
+  debugMessage?: string;
+}
+
+/**
+ * Definición completa de un nivel del juego.
+ */
+export interface LevelDefinition {
+  /** Identificador único del nivel */
+  id: string;
+  /** ID del mundo al que pertenece */
+  worldId: string;
+  /** Orden del nivel dentro del mundo (1-based) */
+  order: number;
+  /** Ícono representativo del nivel */
+  icon: string;
+  /** Audio de intro (misión hablada al entrar) */
+  introAudioKey: string;
+  /** Bloques permitidos en este nivel */
+  allowedActions: ActionId[];
+  /** Máximo de bloques que se pueden colocar */
+  maxBlocks: number;
+  /** Configuración del grid/escenario */
+  gridSize: { cols: number; rows: number };
+  /** Posición inicial del personaje */
+  playerStart: GridPosition;
+  /** Dirección inicial del personaje */
+  playerStartDirection: 'up' | 'down' | 'left' | 'right';
+  /** Objetivo del nivel */
+  goal: Goal;
+  /** Soluciones válidas */
+  solutions: Solution[];
+  /** Pistas para cuando falla */
+  hints: Hint[];
+  /** Obstáculos en el grid */
+  obstacles: GridPosition[];
+  /** Assets requeridos (para precarga) */
+  requiredAssets: string[];
+}
+
+/**
+ * Definición de un mundo (agrupación temática de niveles).
+ */
+export interface World {
+  /** Identificador único del mundo */
+  id: string;
+  /** Ícono del mundo */
+  icon: string;
+  /** Nombre interno (no se muestra al niño) */
+  name: string;
+  /** Niveles del mundo ordenados */
+  levels: LevelDefinition[];
+}
+
+/**
+ * Estado del programa del niño para un nivel.
+ */
+export interface ProgramState {
+  /** Entradas del programa (bloques en el carril) */
+  entries: ProgramEntry[];
+  /** ¿El programa está vacío? */
+  isEmpty: boolean;
+}

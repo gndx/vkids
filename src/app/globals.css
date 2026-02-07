@@ -1,26 +1,142 @@
 @import 'tailwindcss';
 
+/*
+ * Tema visual infantil — "Misiones de Lógica"
+ *
+ * Principios:
+ * - Alto contraste para accesibilidad
+ * - Colores vibrantes y cálidos
+ * - Targets grandes (≥ 44px)
+ * - Reduce motion respetado
+ * - Fuente redondeada y amigable
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Colores de fondo ─────────────────── */
+  --background: #fef9f0;
+  --foreground: #2d1b00;
+
+  /* ── Colores de acento ────────────────── */
+  --accent-primary: #ff8c42;
+  --accent-secondary: #6c63ff;
+  --accent-success: #4ecdc4;
+  --accent-warning: #ffe66d;
+  --accent-danger: #ff6b6b;
+
+  /* ── Colores de mundo ─────────────────── */
+  --world-bedroom: #ffb5a7;
+  --world-street: #a8dadc;
+  --world-bubbles: #bee1e6;
+
+  /* ── Spacing base (generoso para dedos) ── */
+  --touch-target: 56px;
+  --spacing-safe: 16px;
+
+  /* ── Border radius (redondeado) ───────── */
+  --radius-block: 16px;
+  --radius-button: 24px;
+  --radius-card: 20px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-success: var(--accent-success);
+  --color-accent-warning: var(--accent-warning);
+  --color-accent-danger: var(--accent-danger);
+  --color-world-bedroom: var(--world-bedroom);
+  --color-world-street: var(--world-street);
+  --color-world-bubbles: var(--world-bubbles);
+  --font-game: 'Nunito', 'Geist', system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ── Reset para modo infantil ───────────── */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-game);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ── Targets táctiles mínimos (accesibilidad) */
+button,
+[role='button'],
+.touch-target {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+}
+
+/* ── Animaciones suaves ─────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition-duration: 0.2s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Bloques de acción (base) ───────────── */
+.action-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-block);
+  font-size: 1.75rem;
+  cursor: grab;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.action-block:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Botón grande de play ───────────────── */
+.play-button {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: var(--accent-primary);
+  color: white;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.play-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 3px 10px rgba(255, 140, 66, 0.3);
+}
+
+/* ── Safe area para tablets ─────────────── */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-area-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom) + var(--spacing-safe));
+  }
 }

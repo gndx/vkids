@@ -1,87 +1,24 @@
-import Image from 'next/image';
-import { getTranslations } from 'next-intl/server';
+import { WorldSelector } from '@/components/WorldSelector';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
-export default async function Home() {
-  const t = await getTranslations('Home');
+export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt={t('nextLogoAlt')}
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            {t('getStarted')}{' '}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              {t('filePath')}
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">{t('seeChanges')}</li>
-        </ol>
+    <div className="flex flex-col items-center justify-center min-h-dvh p-4 safe-area-bottom">
+      {/* ── Logo / Personaje central ───────────── */}
+      <header className="flex flex-col items-center gap-4 mb-8">
+        <div className="text-7xl animate-bounce" role="img" aria-label="Gatito">
+          🐱
+        </div>
+        <h1 className="sr-only">Misiones de Lógica</h1>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt={t('vercelAlt')}
-              width={20}
-              height={20}
-            />
-            {t('deployNow')}
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t('readDocs')}
-          </a>
-        </div>
+      {/* ── Selector de mundos (solo íconos) ──── */}
+      <main className="flex flex-col items-center gap-8 w-full max-w-md">
+        <WorldSelector />
       </main>
-      <footer className="row-start-3 flex flex-col gap-6 items-center justify-center">
-        <div className="flex gap-[24px] flex-wrap items-center justify-center">
-          <a
-            className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-            href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image aria-hidden src="/file.svg" alt={t('fileIconAlt')} width={16} height={16} />
-            {t('learn')}
-          </a>
-          <a
-            className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-            href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image aria-hidden src="/window.svg" alt={t('windowIconAlt')} width={16} height={16} />
-            {t('examples')}
-          </a>
-          <a
-            className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-            href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image aria-hidden src="/globe.svg" alt={t('globeIconAlt')} width={16} height={16} />
-            {t('goToNext')}
-          </a>
-        </div>
+
+      {/* ── Pie: selector de idioma (modo adulto) */}
+      <footer className="fixed bottom-4 right-4 opacity-30 hover:opacity-100 transition-opacity">
         <LanguageSwitcher />
       </footer>
     </div>

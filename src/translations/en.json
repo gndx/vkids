@@ -1,17 +1,46 @@
 {
   "Home": {
-    "nextLogoAlt": "Next.js logo",
-    "getStarted": "Get started by editing",
-    "filePath": "src/app/page.tsx",
-    "seeChanges": "Save and see your changes instantly.",
-    "vercelAlt": "Vercel logomark",
-    "deployNow": "Deploy now",
-    "readDocs": "Read our docs",
-    "fileIconAlt": "File icon",
-    "learn": "Learn",
-    "windowIconAlt": "Window icon",
-    "examples": "Examples",
-    "globeIconAlt": "Globe icon",
-    "goToNext": "Go to nextjs.org →"
+    "title": "Logic Missions",
+    "playLabel": "Play",
+    "settingsLabel": "Settings"
+  },
+  "Worlds": {
+    "bedroom": "Bedroom",
+    "street": "Street",
+    "bubbles": "Bubbles",
+    "locked": "Locked"
+  },
+  "Game": {
+    "play": "Run",
+    "retry": "Retry",
+    "listen": "Listen to mission",
+    "success": "You did it!",
+    "fail": "Almost… Try again!",
+    "empty": "Drag blocks here"
+  },
+  "Actions": {
+    "move": "Move forward",
+    "turnLeft": "Turn left",
+    "turnRight": "Turn right",
+    "wait": "Wait",
+    "blow": "Blow",
+    "waitGreen": "Wait for green",
+    "look": "Look",
+    "grab": "Grab",
+    "drop": "Drop",
+    "repeat": "Repeat"
+  },
+  "Settings": {
+    "title": "Settings",
+    "voice": "Voice",
+    "language": "Language",
+    "difficulty": "Difficulty",
+    "easy": "Easy",
+    "medium": "Normal",
+    "hard": "Hard",
+    "sessionLimit": "Session time",
+    "noLimit": "No limit",
+    "minutes": "minutes",
+    "back": "Back"
   }
 }

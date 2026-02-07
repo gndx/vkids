@@ -1,17 +1,46 @@
 {
   "Home": {
-    "nextLogoAlt": "Logotipo do Next.js",
-    "getStarted": "Comece editando",
-    "filePath": "src/app/page.tsx",
-    "seeChanges": "Salve e veja suas alterações instantaneamente.",
-    "vercelAlt": "Isotipo da Vercel",
-    "deployNow": "Fazer deploy agora",
-    "readDocs": "Leia a documentação",
-    "fileIconAlt": "Ícone de arquivo",
-    "learn": "Aprender",
-    "windowIconAlt": "Ícone de janela",
-    "examples": "Exemplos",
-    "globeIconAlt": "Ícone de globo",
-    "goToNext": "Ir para nextjs.org →"
+    "title": "Missões de Lógica",
+    "playLabel": "Jogar",
+    "settingsLabel": "Configurações"
+  },
+  "Worlds": {
+    "bedroom": "Quarto",
+    "street": "Rua",
+    "bubbles": "Bolhas",
+    "locked": "Bloqueado"
+  },
+  "Game": {
+    "play": "Executar",
+    "retry": "Tentar de novo",
+    "listen": "Ouvir missão",
+    "success": "Conseguiu!",
+    "fail": "Quase… Tente de novo!",
+    "empty": "Arraste os blocos aqui"
+  },
+  "Actions": {
+    "move": "Avançar",
+    "turnLeft": "Virar à esquerda",
+    "turnRight": "Virar à direita",
+    "wait": "Esperar",
+    "blow": "Soprar",
+    "waitGreen": "Esperar verde",
+    "look": "Olhar",
+    "grab": "Pegar",
+    "drop": "Soltar",
+    "repeat": "Repetir"
+  },
+  "Settings": {
+    "title": "Configurações",
+    "voice": "Voz",
+    "language": "Idioma",
+    "difficulty": "Dificuldade",
+    "easy": "Fácil",
+    "medium": "Normal",
+    "hard": "Difícil",
+    "sessionLimit": "Tempo de sessão",
+    "noLimit": "Sem limite",
+    "minutes": "minutos",
+    "back": "Voltar"
   }
 }
